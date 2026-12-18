@@ -58,7 +58,7 @@ export const siteData: SiteData = {
   footerText:
     'I made it by myself, please kindly dm me on any platform available if you wanna make your own personalized link-in-bio',
   profile: {
-    name: 'Miki',
+    name: 'Rizki',
     handle: '',
     bio: 'Hi, I do daily gaming live on TikTok (hopefully). For all needs, DM directly on any platform available, or via Discord.',
     discord: '@laufey_666',
