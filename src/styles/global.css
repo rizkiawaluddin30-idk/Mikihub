@@ -178,6 +178,13 @@ button {
   padding-top: calc(44px + env(safe-area-inset-top));
 }
 
+.profile-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
 .avatar-ring {
   position: relative;
   width: 96px;
@@ -527,9 +534,10 @@ button {
     align-items: center;
     justify-content: center;
     height: auto;
-    min-height: clamp(210px, 24vw, 290px);
-    padding: 28px 24px 52px;
-    background: transparent;
+    min-height: clamp(200px, 23vw, 270px);
+    padding: 28px 24px;
+    background: rgba(0, 0, 0, 0.44);
+    border-bottom: 1px solid rgba(185, 216, 255, 0.18);
   }
 
   .profile-banner-fade {
@@ -555,8 +563,30 @@ button {
   }
 
   .profile-card:not(.specs-hero) .profile-body {
-    margin-top: -54px;
-    padding: 0 28px 26px;
+    margin-top: 0;
+    padding: 22px 28px 24px;
+    flex-direction: row;
+    align-items: center;
+    gap: 22px;
+    text-align: left;
+  }
+
+  .profile-card:not(.specs-hero) .avatar-ring {
+    width: 92px;
+    height: 92px;
+    flex-shrink: 0;
+  }
+
+  .profile-meta {
+    align-items: flex-start;
+  }
+
+  .profile-card:not(.specs-hero) .profile-identity {
+    margin-top: 0;
+  }
+
+  .profile-card:not(.specs-hero) .social-row {
+    margin-top: 12px;
   }
 
   .avatar-ring {

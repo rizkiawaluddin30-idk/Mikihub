@@ -47,18 +47,12 @@ const {
     {socials.map((item, idx) => (
       <>
         {idx > 0 && <span class="liquid-divider" aria-hidden="true" />}
-        <a
-          href={item.url}
-          class="liquid-social-item"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${item.label} ${item.handle}`}
-        >
+        <span class="liquid-social-item">
           <span class="liquid-social-icon" aria-hidden="true">
             <Icon name={item.icon} size={18} />
           </span>
           <span class="liquid-social-handle">{item.handle}</span>
-        </a>
+        </span>
       </>
     ))}
   </div>
@@ -74,6 +68,8 @@ const {
     justify-content: center;
     gap: 14px;
     background: transparent;
+    pointer-events: none;
+    user-select: none;
   }
 
   .liquid-pill {
@@ -149,11 +145,11 @@ const {
   .liquid-primary-text {
     position: relative;
     z-index: 1;
-    font-weight: 300;
+    font-weight: 700;
     font-size: clamp(1.65rem, 4.2vw, 2.85rem);
     line-height: 1.15;
-    letter-spacing: 0.025em;
-    color: rgba(255, 255, 255, 0.94);
+    letter-spacing: 0.015em;
+    color: rgba(255, 255, 255, 0.96);
     text-align: center;
     white-space: nowrap;
   }
@@ -185,11 +181,6 @@ const {
     font-size: clamp(0.82rem, 1.25vw, 0.95rem);
     letter-spacing: 0.015em;
     white-space: nowrap;
-    transition: color 0.22s ease, opacity 0.22s ease;
-  }
-
-  .liquid-social-item:hover {
-    color: #ffffff;
   }
 
   .liquid-social-icon {

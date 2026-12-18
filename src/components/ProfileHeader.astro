@@ -39,27 +39,29 @@ const initials = profile.name
       )}
     </div>
 
-    <div class="profile-identity">
-      <div class="profile-name-row">
-        <h1 class="profile-name">{profile.name}</h1>
-        {profile.handle && <span class="profile-handle">{profile.handle}</span>}
+    <div class="profile-meta">
+      <div class="profile-identity">
+        <div class="profile-name-row">
+          <h1 class="profile-name">{profile.name}</h1>
+          {profile.handle && <span class="profile-handle">{profile.handle}</span>}
+        </div>
+        <p class="profile-bio">{profile.bio}</p>
       </div>
-      <p class="profile-bio">{profile.bio}</p>
-    </div>
 
-    <nav class="social-row" aria-label="Social media">
-      {socials.map((social) => (
-        <a
-          href={social.url}
-          class="social-pill glass-interactive"
-          aria-label={`${social.label} (${social.handle})`}
-          data-placeholder-link={social.url === '#' ? 'true' : undefined}
-          target={social.url === '#' ? undefined : '_blank'}
-          rel={social.url === '#' ? undefined : 'noopener noreferrer'}
-        >
-          <Icon name={social.icon} size={18} />
-        </a>
-      ))}
-    </nav>
+      <nav class="social-row" aria-label="Social media">
+        {socials.map((social) => (
+          <a
+            href={social.url}
+            class="social-pill glass-interactive"
+            aria-label={`${social.label} (${social.handle})`}
+            data-placeholder-link={social.url === '#' ? 'true' : undefined}
+            target={social.url === '#' ? undefined : '_blank'}
+            rel={social.url === '#' ? undefined : 'noopener noreferrer'}
+          >
+            <Icon name={social.icon} size={18} />
+          </a>
+        ))}
+      </nav>
+    </div>
   </div>
 </header>
