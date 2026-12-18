@@ -1,0 +1,261 @@
+---
+import Icon from './Icon.astro';
+
+export interface IdentitySocial {
+  icon: 'instagram' | 'tiktok' | 'youtube';
+  handle: string;
+  url: string;
+  label: string;
+}
+
+interface Props {
+  name?: string;
+  socials?: IdentitySocial[];
+}
+
+const {
+  name = 'Rizki Awaluddin',
+  socials = [
+    {
+      icon: 'instagram',
+      handle: '@rzki9820',
+      url: 'https://www.instagram.com/rzki9820',
+      label: 'Instagram',
+    },
+    {
+      icon: 'tiktok',
+      handle: '@rzki9820',
+      url: 'https://www.tiktok.com/@rzki9820',
+      label: 'TikTok',
+    },
+    {
+      icon: 'youtube',
+      handle: '@laufey666',
+      url: 'https://www.youtube.com/@laufey666',
+      label: 'YouTube',
+    },
+  ],
+} = Astro.props;
+---
+
+<div class="liquid-identity" role="region" aria-label={name}>
+  <div class="liquid-pill liquid-pill--primary">
+    <span class="liquid-primary-text">{name}</span>
+  </div>
+
+  <div class="liquid-pill liquid-pill--social" aria-label="Social media accounts">
+    {socials.map((item, idx) => (
+      <>
+        {idx > 0 && <span class="liquid-divider" aria-hidden="true" />}
+        <a
+          href={item.url}
+          class="liquid-social-item"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${item.label} ${item.handle}`}
+        >
+          <span class="liquid-social-icon" aria-hidden="true">
+            <Icon name={item.icon} size={18} />
+          </span>
+          <span class="liquid-social-handle">{item.handle}</span>
+        </a>
+      </>
+    ))}
+  </div>
+</div>
+
+<style>
+  .liquid-identity {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: transparent;
+  }
+
+  .liquid-pill {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    border-radius: 9999px;
+    background: linear-gradient(
+      145deg,
+      rgba(16, 26, 52, 0.42) 0%,
+      rgba(8, 14, 30, 0.56) 55%,
+      rgba(22, 38, 76, 0.36) 100%
+    );
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow:
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.34),
+      inset 0 -1px 2px 0 rgba(135, 185, 255, 0.22),
+      0 12px 34px -10px rgba(0, 0, 0, 0.65),
+      0 0 24px -8px rgba(108, 162, 255, 0.2);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .liquid-pill {
+      background: rgba(12, 18, 36, 0.86);
+    }
+  }
+
+  /* Slow, seamless liquid reflection sweep */
+  .liquid-pill::before {
+    content: "";
+    position: absolute;
+    inset: -35% -60%;
+    background: radial-gradient(
+      ellipse 42% 65% at 50% 50%,
+      rgba(234, 244, 255, 0.2) 0%,
+      rgba(140, 192, 255, 0.12) 42%,
+      transparent 72%
+    );
+    transform: translate3d(-38%, -6%, 0) rotate(-12deg);
+    animation: liquidReflection 13s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Subtle drifting specular rim glint */
+  .liquid-pill::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 12%;
+    width: 34%;
+    height: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.72) 50%,
+      transparent 100%
+    );
+    filter: blur(0.5px);
+    animation: liquidEdgeGlint 14s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .liquid-pill--primary {
+    padding: clamp(14px, 2.2vw, 22px) clamp(32px, 6vw, 68px);
+  }
+
+  .liquid-primary-text {
+    position: relative;
+    z-index: 1;
+    font-weight: 300;
+    font-size: clamp(1.65rem, 4.2vw, 2.85rem);
+    line-height: 1.15;
+    letter-spacing: 0.025em;
+    color: rgba(255, 255, 255, 0.94);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .liquid-pill--social {
+    padding: 9px clamp(16px, 3vw, 28px);
+    gap: clamp(10px, 2vw, 20px);
+    flex-wrap: wrap;
+  }
+
+  .liquid-pill--social::before {
+    animation-duration: 15s;
+    animation-delay: -4s;
+  }
+
+  .liquid-pill--social::after {
+    animation-duration: 16s;
+    animation-delay: -6s;
+  }
+
+  .liquid-social-item {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 300;
+    font-size: clamp(0.82rem, 1.25vw, 0.95rem);
+    letter-spacing: 0.015em;
+    white-space: nowrap;
+    transition: color 0.22s ease, opacity 0.22s ease;
+  }
+
+  .liquid-social-item:hover {
+    color: #ffffff;
+  }
+
+  .liquid-social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .liquid-divider {
+    position: relative;
+    z-index: 1;
+    width: 1px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.24);
+    flex-shrink: 0;
+  }
+
+  @keyframes liquidReflection {
+    0%,
+    100% {
+      transform: translate3d(-36%, -6%, 0) rotate(-12deg) scale(1);
+      opacity: 0.55;
+    }
+    50% {
+      transform: translate3d(36%, 6%, 0) rotate(8deg) scale(1.08);
+      opacity: 0.9;
+    }
+  }
+
+  @keyframes liquidEdgeGlint {
+    0%,
+    100% {
+      transform: translateX(0%);
+      opacity: 0.35;
+    }
+    50% {
+      transform: translateX(135%);
+      opacity: 0.85;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .liquid-pill--primary {
+      padding: 12px 26px;
+    }
+
+    .liquid-primary-text {
+      white-space: normal;
+    }
+
+    .liquid-pill--social {
+      border-radius: 24px;
+      padding: 10px 16px;
+      gap: 8px 14px;
+    }
+
+    .liquid-divider {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .liquid-pill::before,
+    .liquid-pill::after {
+      animation: none;
+    }
+  }
+</style>

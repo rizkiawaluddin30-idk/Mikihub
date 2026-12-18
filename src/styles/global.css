@@ -523,7 +523,13 @@ button {
   }
 
   .profile-card:not(.specs-hero) .profile-banner-wrap {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    min-height: clamp(210px, 24vw, 290px);
+    padding: 28px 24px 52px;
+    background: transparent;
   }
 
   .profile-banner-fade {

@@ -1,6 +1,7 @@
 ---
 import type { ProfileConfig, SocialItem } from '../data/site';
 import Icon from './Icon.astro';
+import LiquidIdentityBanner from './LiquidIdentityBanner.astro';
 
 interface Props {
   profile: ProfileConfig;
@@ -18,14 +19,7 @@ const initials = profile.name
 
 <header class="profile-card">
   <div class="profile-banner-wrap">
-    <img
-      src={profile.banner}
-      alt={`${profile.name} banner`}
-      class="profile-banner"
-      loading="eager"
-      decoding="async"
-    />
-    <div class="profile-banner-fade" aria-hidden="true"></div>
+    <LiquidIdentityBanner name="Rizki Awaluddin" />
   </div>
 
   <div class="profile-body">
