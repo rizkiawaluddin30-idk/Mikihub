@@ -1,101 +1,147 @@
 <div class="ambient-canvas" aria-hidden="true">
-  <div class="ambient-light ambient-light--1"></div>
-  <div class="ambient-light ambient-light--2"></div>
-  <div class="ambient-light ambient-light--3"></div>
-  <div class="ambient-light ambient-light--4"></div>
-  <div class="ambient-light ambient-light--5"></div>
+  <svg
+    class="liquid-ribbons"
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
+    <defs>
+      <!-- Top-Left Glass Ribbon Gradients -->
+      <linearGradient id="tlFillA" x1="0%" y1="0%" x2="85%" y2="85%">
+        <stop offset="0%" stop-color="#0B1636" stop-opacity="0.72" />
+        <stop offset="48%" stop-color="#284D9E" stop-opacity="0.46" />
+        <stop offset="86%" stop-color="#9AC4FF" stop-opacity="0.24" />
+        <stop offset="100%" stop-color="#EAF4FF" stop-opacity="0.14" />
+      </linearGradient>
+
+      <linearGradient id="tlFillB" x1="10%" y1="0%" x2="90%" y2="95%">
+        <stop offset="0%" stop-color="#081028" stop-opacity="0.65" />
+        <stop offset="55%" stop-color="#3E6BC8" stop-opacity="0.34" />
+        <stop offset="100%" stop-color="#CBE3FF" stop-opacity="0.18" />
+      </linearGradient>
+
+      <!-- Bottom-Right Glass Ribbon Gradients -->
+      <linearGradient id="brFillA" x1="100%" y1="100%" x2="15%" y2="20%">
+        <stop offset="0%" stop-color="#0A1432" stop-opacity="0.78" />
+        <stop offset="46%" stop-color="#264C9E" stop-opacity="0.48" />
+        <stop offset="84%" stop-color="#8CB8FA" stop-opacity="0.26" />
+        <stop offset="100%" stop-color="#EAF4FF" stop-opacity="0.12" />
+      </linearGradient>
+
+      <linearGradient id="brFillB" x1="95%" y1="90%" x2="20%" y2="25%">
+        <stop offset="0%" stop-color="#070E24" stop-opacity="0.68" />
+        <stop offset="52%" stop-color="#3A68C8" stop-opacity="0.34" />
+        <stop offset="100%" stop-color="#B9D8FF" stop-opacity="0.16" />
+      </linearGradient>
+
+      <!-- Luminous Rim Strokes -->
+      <linearGradient id="rimTL" x1="0%" y1="80%" x2="80%" y2="0%">
+        <stop offset="0%" stop-color="#EAF4FF" stop-opacity="0.9" />
+        <stop offset="45%" stop-color="#8BB8FF" stop-opacity="0.65" />
+        <stop offset="85%" stop-color="#3C68C8" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#13265A" stop-opacity="0" />
+      </linearGradient>
+
+      <linearGradient id="rimBR" x1="20%" y1="100%" x2="100%" y2="20%">
+        <stop offset="0%" stop-color="#7AA8F5" stop-opacity="0.25" />
+        <stop offset="45%" stop-color="#EAF4FF" stop-opacity="0.92" />
+        <stop offset="80%" stop-color="#9AC4FF" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#13265A" stop-opacity="0" />
+      </linearGradient>
+
+      <filter id="edgeGlow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="8" />
+      </filter>
+    </defs>
+
+    <!-- Top-Left Sculptural Glass Folds -->
+    <g>
+      <path id="ribbon-tl-back" fill="url(#tlFillB)" />
+      <path id="rim-tl-back" fill="none" stroke="url(#rimTL)" stroke-width="1.2" opacity="0.5" />
+
+      <path id="ribbon-tl-front" fill="url(#tlFillA)" />
+      <path
+        id="glow-tl-front"
+        fill="none"
+        stroke="url(#rimTL)"
+        stroke-width="6"
+        filter="url(#edgeGlow)"
+        opacity="0.65"
+      />
+      <path id="rim-tl-front" fill="none" stroke="url(#rimTL)" stroke-width="2" />
+    </g>
+
+    <!-- Bottom-Right Sculptural Glass Waves -->
+    <g>
+      <path id="ribbon-br-back" fill="url(#brFillB)" />
+      <path id="rim-br-back" fill="none" stroke="url(#rimBR)" stroke-width="1.2" opacity="0.48" />
+
+      <path id="ribbon-br-front" fill="url(#brFillA)" />
+      <path
+        id="glow-br-front"
+        fill="none"
+        stroke="url(#rimBR)"
+        stroke-width="7"
+        filter="url(#edgeGlow)"
+        opacity="0.68"
+      />
+      <path id="rim-br-front" fill="none" stroke="url(#rimBR)" stroke-width="2.2" />
+    </g>
+  </svg>
   <div class="ambient-vignette"></div>
 </div>
 
 <script>
-  const lights = Array.from(document.querySelectorAll<HTMLElement>('.ambient-light'));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const rand = (min: number, max: number) => Math.random() * (max - min) + min;
 
-  interface Emitter {
-    el: HTMLElement;
-    x: number;
-    y: number;
-    vx: number;
-    vy: number;
-    tx: number;
-    ty: number;
-    phase: number;
-    morphSpeed: number;
-    rotSpeed: number;
-    baseRot: number;
-    nextTargetAt: number;
+  const tlBack = document.getElementById('ribbon-tl-back');
+  const rimTlBack = document.getElementById('rim-tl-back');
+  const tlFront = document.getElementById('ribbon-tl-front');
+  const glowTlFront = document.getElementById('glow-tl-front');
+  const rimTlFront = document.getElementById('rim-tl-front');
+
+  const brBack = document.getElementById('ribbon-br-back');
+  const rimBrBack = document.getElementById('rim-br-back');
+  const brFront = document.getElementById('ribbon-br-front');
+  const glowBrFront = document.getElementById('glow-br-front');
+  const rimBrFront = document.getElementById('rim-br-front');
+
+  function updateRibbons(t: number) {
+    // Gentle liquid undulation along the Bézier curves
+    const s1 = Math.sin(t * 0.52);
+    const c1 = Math.cos(t * 0.44);
+    const s2 = Math.sin(t * 0.67 + 1.3);
+    const c2 = Math.cos(t * 0.58 + 2.1);
+
+    // Top-Left Front Fold (anchored at top-left, sweeping curve to top edge)
+    const tlFrontCurve = `M -40 ${470 + s1 * 24} C ${190 + c1 * 32} ${380 + s2 * 28}, ${310 + s1 * 28} ${180 + c2 * 26}, ${420 + c1 * 22} -40`;
+    tlFront?.setAttribute('d', `${tlFrontCurve} L -40 -40 Z`);
+    glowTlFront?.setAttribute('d', tlFrontCurve);
+    rimTlFront?.setAttribute('d', tlFrontCurve);
+
+    // Top-Left Back Fold (deeper intersecting glass arc)
+    const tlBackCurve = `M -40 ${230 + c2 * 22} C ${240 + s2 * 36} ${290 + c1 * 28}, ${640 + c2 * 34} ${260 + s1 * 26}, ${740 + s2 * 24} -40`;
+    tlBack?.setAttribute('d', `${tlBackCurve} L -40 -40 Z`);
+    rimTlBack?.setAttribute('d', tlBackCurve);
+
+    // Bottom-Right Front Wave (sweeping luminous fold from bottom edge to right edge)
+    const brFrontCurve = `M ${490 + c1 * 26} 940 C ${760 + s1 * 34} ${680 + c2 * 30}, ${1120 + c2 * 30} ${740 + s2 * 26}, 1480 ${470 + s1 * 24}`;
+    brFront?.setAttribute('d', `${brFrontCurve} L 1480 940 Z`);
+    glowBrFront?.setAttribute('d', brFrontCurve);
+    rimBrFront?.setAttribute('d', brFrontCurve);
+
+    // Bottom-Right Back Wave (intersecting secondary silk curve)
+    const brBackCurve = `M ${660 + s2 * 24} 940 C ${930 + c2 * 32} ${860 + s1 * 24}, ${1180 + s1 * 28} ${620 + c1 * 28}, 1480 ${690 + c2 * 22}`;
+    brBack?.setAttribute('d', `${brBackCurve} L 1480 940 Z`);
+    rimBrBack?.setAttribute('d', brBackCurve);
   }
 
-  const emitters: Emitter[] = lights.map((el, idx) => ({
-    el,
-    x: rand(12, 88),
-    y: rand(10, 90),
-    vx: rand(-3, 3),
-    vy: rand(-3, 3),
-    tx: rand(8, 92),
-    ty: rand(8, 92),
-    phase: idx * 1.47 + rand(0, 2),
-    morphSpeed: rand(0.45, 0.85),
-    rotSpeed: rand(-8, 8),
-    baseRot: rand(0, 360),
-    nextTargetAt: rand(2.5, 6.5),
-  }));
-
-  function renderFrame(t: number, dt: number) {
-    for (const e of emitters) {
-      if (!reducedMotion && dt > 0) {
-        if (t > e.nextTargetAt) {
-          e.tx = rand(5, 95);
-          e.ty = rand(5, 95);
-          e.nextTargetAt = t + rand(3.5, 7.5);
-        }
-
-        // Smooth steering toward wandering attractor + gentle edge deflection
-        const dx = e.tx - e.x;
-        const dy = e.ty - e.y;
-        const dist = Math.hypot(dx, dy) || 1;
-        const steer = 5.2;
-        e.vx += ((dx / dist) * steer - e.vx * 0.55) * dt;
-        e.vy += ((dy / dist) * steer - e.vy * 0.55) * dt;
-
-        // Clamp max speed for fluid optical drift
-        const speed = Math.hypot(e.vx, e.vy);
-        const maxSpeed = 9.5;
-        if (speed > maxSpeed) {
-          e.vx = (e.vx / speed) * maxSpeed;
-          e.vy = (e.vy / speed) * maxSpeed;
-        }
-
-        e.x += e.vx * dt;
-        e.y += e.vy * dt;
-
-        if (e.x < 4) { e.x = 4; e.vx = Math.abs(e.vx) * 0.8; }
-        if (e.x > 96) { e.x = 96; e.vx = -Math.abs(e.vx) * 0.8; }
-        if (e.y < 4) { e.y = 4; e.vy = Math.abs(e.vy) * 0.8; }
-        if (e.y > 96) { e.y = 96; e.vy = -Math.abs(e.vy) * 0.8; }
-      }
-
-      // Organic anisotropic stretch & rotation (caustic morphing)
-      const p = e.phase + t * e.morphSpeed;
-      const sx = 1 + 0.24 * Math.sin(p) + 0.1 * Math.cos(p * 1.73);
-      const sy = 1 + 0.22 * Math.cos(p * 0.87) - 0.1 * Math.sin(p * 1.41);
-      const rot = e.baseRot + t * e.rotSpeed + Math.atan2(e.vy, e.vx) * 14;
-      const opacity = 0.78 + 0.18 * Math.sin(p * 0.7);
-
-      e.el.style.transform = `translate3d(${e.x.toFixed(2)}vw, ${e.y.toFixed(2)}vh, 0) translate(-50%, -50%) rotate(${rot.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
-      e.el.style.opacity = opacity.toFixed(3);
-    }
-  }
-
-  renderFrame(0, 0);
+  updateRibbons(0);
 
   if (!reducedMotion) {
-    let last = performance.now();
+    const start = performance.now();
     const tick = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
-      last = now;
-      renderFrame(now / 1000, dt);
+      updateRibbons((now - start) / 1000);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
