@@ -1,49 +1,103 @@
 <div class="ambient-canvas" aria-hidden="true">
-  <div class="ambient-orb ambient-orb--1"></div>
-  <div class="ambient-orb ambient-orb--2"></div>
-  <div class="ambient-orb ambient-orb--3"></div>
-  <div class="ambient-orb ambient-orb--4"></div>
+  <div class="ambient-light ambient-light--1"></div>
+  <div class="ambient-light ambient-light--2"></div>
+  <div class="ambient-light ambient-light--3"></div>
+  <div class="ambient-light ambient-light--4"></div>
+  <div class="ambient-light ambient-light--5"></div>
   <div class="ambient-vignette"></div>
 </div>
 
 <script>
-  const orbs = Array.from(document.querySelectorAll<HTMLElement>('.ambient-orb'));
+  const lights = Array.from(document.querySelectorAll<HTMLElement>('.ambient-light'));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const initialPositions = [
-    { x: -10, y: -8, scale: 1.05, opacity: 0.72 },
-    { x: 68, y: 12, scale: 0.95, opacity: 0.65 },
-    { x: 18, y: 58, scale: 1.1, opacity: 0.68 },
-    { x: 72, y: 74, scale: 1.0, opacity: 0.74 },
-  ];
-
   const rand = (min: number, max: number) => Math.random() * (max - min) + min;
 
-  orbs.forEach((orb, idx) => {
-    const start = initialPositions[idx % initialPositions.length];
-    orb.style.transform = `translate3d(${start.x}vw, ${start.y}vh, 0) scale(${start.scale})`;
-    orb.style.opacity = String(start.opacity);
+  interface Emitter {
+    el: HTMLElement;
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    tx: number;
+    ty: number;
+    phase: number;
+    morphSpeed: number;
+    rotSpeed: number;
+    baseRot: number;
+    nextTargetAt: number;
+  }
 
-    if (reducedMotion) return;
+  const emitters: Emitter[] = lights.map((el, idx) => ({
+    el,
+    x: rand(12, 88),
+    y: rand(10, 90),
+    vx: rand(-3, 3),
+    vy: rand(-3, 3),
+    tx: rand(8, 92),
+    ty: rand(8, 92),
+    phase: idx * 1.47 + rand(0, 2),
+    morphSpeed: rand(0.45, 0.85),
+    rotSpeed: rand(-8, 8),
+    baseRot: rand(0, 360),
+    nextTargetAt: rand(2.5, 6.5),
+  }));
 
-    const roam = () => {
-      const x = rand(-15, 85);
-      const y = rand(-15, 85);
-      const scale = rand(0.85, 1.25);
-      const opacity = rand(0.55, 0.92);
-      const duration = Math.round(rand(5500, 10500));
+  function renderFrame(t: number, dt: number) {
+    for (const e of emitters) {
+      if (!reducedMotion && dt > 0) {
+        if (t > e.nextTargetAt) {
+          e.tx = rand(5, 95);
+          e.ty = rand(5, 95);
+          e.nextTargetAt = t + rand(3.5, 7.5);
+        }
 
-      orb.style.transition = `transform ${duration}ms cubic-bezier(0.37, 0, 0.63, 1), opacity ${duration}ms ease-in-out`;
-      orb.style.transform = `translate3d(${x.toFixed(2)}vw, ${y.toFixed(2)}vh, 0) scale(${scale.toFixed(3)})`;
-      orb.style.opacity = opacity.toFixed(2);
+        // Smooth steering toward wandering attractor + gentle edge deflection
+        const dx = e.tx - e.x;
+        const dy = e.ty - e.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const steer = 5.2;
+        e.vx += ((dx / dist) * steer - e.vx * 0.55) * dt;
+        e.vy += ((dy / dist) * steer - e.vy * 0.55) * dt;
 
-      window.setTimeout(roam, duration);
+        // Clamp max speed for fluid optical drift
+        const speed = Math.hypot(e.vx, e.vy);
+        const maxSpeed = 9.5;
+        if (speed > maxSpeed) {
+          e.vx = (e.vx / speed) * maxSpeed;
+          e.vy = (e.vy / speed) * maxSpeed;
+        }
+
+        e.x += e.vx * dt;
+        e.y += e.vy * dt;
+
+        if (e.x < 4) { e.x = 4; e.vx = Math.abs(e.vx) * 0.8; }
+        if (e.x > 96) { e.x = 96; e.vx = -Math.abs(e.vx) * 0.8; }
+        if (e.y < 4) { e.y = 4; e.vy = Math.abs(e.vy) * 0.8; }
+        if (e.y > 96) { e.y = 96; e.vy = -Math.abs(e.vy) * 0.8; }
+      }
+
+      // Organic anisotropic stretch & rotation (caustic morphing)
+      const p = e.phase + t * e.morphSpeed;
+      const sx = 1 + 0.24 * Math.sin(p) + 0.1 * Math.cos(p * 1.73);
+      const sy = 1 + 0.22 * Math.cos(p * 0.87) - 0.1 * Math.sin(p * 1.41);
+      const rot = e.baseRot + t * e.rotSpeed + Math.atan2(e.vy, e.vx) * 14;
+      const opacity = 0.78 + 0.18 * Math.sin(p * 0.7);
+
+      e.el.style.transform = `translate3d(${e.x.toFixed(2)}vw, ${e.y.toFixed(2)}vh, 0) translate(-50%, -50%) rotate(${rot.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+      e.el.style.opacity = opacity.toFixed(3);
+    }
+  }
+
+  renderFrame(0, 0);
+
+  if (!reducedMotion) {
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      renderFrame(now / 1000, dt);
+      requestAnimationFrame(tick);
     };
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        window.setTimeout(roam, idx * 350);
-      });
-    });
-  });
+    requestAnimationFrame(tick);
+  }
 </script>
