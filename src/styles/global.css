@@ -17,7 +17,7 @@ html {
 }
 
 body {
-  min-height: 100dvh;
+  min-height: 100svh;
   background-color: var(--bg-amoled);
   overflow-x: hidden;
   position: relative;
@@ -43,7 +43,10 @@ button {
    =========================== */
 .ambient-canvas {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100lvh;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
@@ -76,7 +79,7 @@ button {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: 100dvh;
+  min-height: 100svh;
   padding-bottom: calc(36px + env(safe-area-inset-bottom));
 }
 
@@ -92,7 +95,7 @@ button {
 .profile-banner-wrap {
   position: relative;
   width: 100%;
-  height: clamp(148px, 23dvh, 210px);
+  height: clamp(156px, 22svh, 200px);
   overflow: hidden;
 }
 
@@ -439,7 +442,7 @@ button {
    Footer
    =========================== */
 .site-footer {
-  margin-top: clamp(56px, 9vh, 88px);
+  margin-top: clamp(48px, 7svh, 80px);
   margin-left: auto;
   margin-right: auto;
   max-width: 56ch;

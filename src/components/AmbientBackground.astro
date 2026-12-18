@@ -34,58 +34,109 @@
         <stop offset="100%" stop-color="#B9D8FF" stop-opacity="0.16" />
       </linearGradient>
 
-      <!-- Luminous Rim Strokes -->
-      <linearGradient id="rimTL" x1="0%" y1="80%" x2="80%" y2="0%">
-        <stop offset="0%" stop-color="#EAF4FF" stop-opacity="0.9" />
-        <stop offset="45%" stop-color="#8BB8FF" stop-opacity="0.65" />
-        <stop offset="85%" stop-color="#3C68C8" stop-opacity="0.22" />
+      <!-- Luminous Rim Core Gradients -->
+      <linearGradient id="rimCoreTL" x1="0%" y1="80%" x2="80%" y2="0%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+        <stop offset="42%" stop-color="#D8EEFF" stop-opacity="0.82" />
+        <stop offset="82%" stop-color="#6B9DF2" stop-opacity="0.32" />
         <stop offset="100%" stop-color="#13265A" stop-opacity="0" />
       </linearGradient>
 
-      <linearGradient id="rimBR" x1="20%" y1="100%" x2="100%" y2="20%">
-        <stop offset="0%" stop-color="#7AA8F5" stop-opacity="0.25" />
-        <stop offset="45%" stop-color="#EAF4FF" stop-opacity="0.92" />
-        <stop offset="80%" stop-color="#9AC4FF" stop-opacity="0.55" />
+      <linearGradient id="rimCoreBR" x1="20%" y1="100%" x2="100%" y2="20%">
+        <stop offset="0%" stop-color="#8AB6FA" stop-opacity="0.34" />
+        <stop offset="46%" stop-color="#FFFFFF" stop-opacity="0.98" />
+        <stop offset="82%" stop-color="#B9D8FF" stop-opacity="0.68" />
         <stop offset="100%" stop-color="#13265A" stop-opacity="0" />
       </linearGradient>
 
-      <filter id="edgeGlow" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur stdDeviation="8" />
+      <!-- Wide Atmospheric Light-Source Bloom Gradients -->
+      <linearGradient id="bloomTL" x1="0%" y1="80%" x2="80%" y2="0%">
+        <stop offset="0%" stop-color="#9AC8FF" stop-opacity="0.9" />
+        <stop offset="45%" stop-color="#78B0FF" stop-opacity="0.72" />
+        <stop offset="85%" stop-color="#4E86F5" stop-opacity="0.28" />
+        <stop offset="100%" stop-color="#13265A" stop-opacity="0" />
+      </linearGradient>
+
+      <linearGradient id="bloomBR" x1="20%" y1="100%" x2="100%" y2="20%">
+        <stop offset="0%" stop-color="#4E86F5" stop-opacity="0.3" />
+        <stop offset="46%" stop-color="#9AC8FF" stop-opacity="0.92" />
+        <stop offset="82%" stop-color="#78B0FF" stop-opacity="0.6" />
+        <stop offset="100%" stop-color="#13265A" stop-opacity="0" />
+      </linearGradient>
+
+      <filter id="wideGlow" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1840" height="1300">
+        <feGaussianBlur stdDeviation="24" />
+      </filter>
+
+      <filter id="edgeGlow" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1840" height="1300">
+        <feGaussianBlur stdDeviation="7" />
       </filter>
     </defs>
 
     <!-- Top-Left Sculptural Glass Folds -->
     <g>
       <path id="ribbon-tl-back" fill="url(#tlFillB)" />
-      <path id="rim-tl-back" fill="none" stroke="url(#rimTL)" stroke-width="1.2" opacity="0.5" />
+      <path
+        id="glow-tl-back"
+        fill="none"
+        stroke="url(#bloomTL)"
+        stroke-width="8"
+        filter="url(#edgeGlow)"
+        opacity="0.45"
+      />
+      <path id="rim-tl-back" fill="none" stroke="url(#rimCoreTL)" stroke-width="1.4" opacity="0.62" />
 
       <path id="ribbon-tl-front" fill="url(#tlFillA)" />
       <path
+        id="bloom-tl-front"
+        fill="none"
+        stroke="url(#bloomTL)"
+        stroke-width="28"
+        filter="url(#wideGlow)"
+        opacity="0.72"
+      />
+      <path
         id="glow-tl-front"
         fill="none"
-        stroke="url(#rimTL)"
-        stroke-width="6"
+        stroke="url(#rimCoreTL)"
+        stroke-width="9"
         filter="url(#edgeGlow)"
-        opacity="0.65"
+        opacity="0.88"
       />
-      <path id="rim-tl-front" fill="none" stroke="url(#rimTL)" stroke-width="2" />
+      <path id="rim-tl-front" fill="none" stroke="url(#rimCoreTL)" stroke-width="2.4" opacity="0.98" />
     </g>
 
     <!-- Bottom-Right Sculptural Glass Waves -->
     <g>
       <path id="ribbon-br-back" fill="url(#brFillB)" />
-      <path id="rim-br-back" fill="none" stroke="url(#rimBR)" stroke-width="1.2" opacity="0.48" />
+      <path
+        id="glow-br-back"
+        fill="none"
+        stroke="url(#bloomBR)"
+        stroke-width="8"
+        filter="url(#edgeGlow)"
+        opacity="0.45"
+      />
+      <path id="rim-br-back" fill="none" stroke="url(#rimCoreBR)" stroke-width="1.4" opacity="0.6" />
 
       <path id="ribbon-br-front" fill="url(#brFillA)" />
       <path
+        id="bloom-br-front"
+        fill="none"
+        stroke="url(#bloomBR)"
+        stroke-width="28"
+        filter="url(#wideGlow)"
+        opacity="0.72"
+      />
+      <path
         id="glow-br-front"
         fill="none"
-        stroke="url(#rimBR)"
-        stroke-width="7"
+        stroke="url(#rimCoreBR)"
+        stroke-width="9"
         filter="url(#edgeGlow)"
-        opacity="0.68"
+        opacity="0.88"
       />
-      <path id="rim-br-front" fill="none" stroke="url(#rimBR)" stroke-width="2.2" />
+      <path id="rim-br-front" fill="none" stroke="url(#rimCoreBR)" stroke-width="2.4" opacity="0.98" />
     </g>
   </svg>
   <div class="ambient-vignette"></div>
@@ -95,44 +146,47 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const tlBack = document.getElementById('ribbon-tl-back');
+  const glowTlBack = document.getElementById('glow-tl-back');
   const rimTlBack = document.getElementById('rim-tl-back');
   const tlFront = document.getElementById('ribbon-tl-front');
+  const bloomTlFront = document.getElementById('bloom-tl-front');
   const glowTlFront = document.getElementById('glow-tl-front');
   const rimTlFront = document.getElementById('rim-tl-front');
 
   const brBack = document.getElementById('ribbon-br-back');
+  const glowBrBack = document.getElementById('glow-br-back');
   const rimBrBack = document.getElementById('rim-br-back');
   const brFront = document.getElementById('ribbon-br-front');
+  const bloomBrFront = document.getElementById('bloom-br-front');
   const glowBrFront = document.getElementById('glow-br-front');
   const rimBrFront = document.getElementById('rim-br-front');
 
   function updateRibbons(t: number) {
-    // Gentle liquid undulation along the Bézier curves
     const s1 = Math.sin(t * 0.52);
     const c1 = Math.cos(t * 0.44);
     const s2 = Math.sin(t * 0.67 + 1.3);
     const c2 = Math.cos(t * 0.58 + 2.1);
 
-    // Top-Left Front Fold (anchored at top-left, sweeping curve to top edge)
     const tlFrontCurve = `M -40 ${470 + s1 * 24} C ${190 + c1 * 32} ${380 + s2 * 28}, ${310 + s1 * 28} ${180 + c2 * 26}, ${420 + c1 * 22} -40`;
     tlFront?.setAttribute('d', `${tlFrontCurve} L -40 -40 Z`);
+    bloomTlFront?.setAttribute('d', tlFrontCurve);
     glowTlFront?.setAttribute('d', tlFrontCurve);
     rimTlFront?.setAttribute('d', tlFrontCurve);
 
-    // Top-Left Back Fold (deeper intersecting glass arc)
     const tlBackCurve = `M -40 ${230 + c2 * 22} C ${240 + s2 * 36} ${290 + c1 * 28}, ${640 + c2 * 34} ${260 + s1 * 26}, ${740 + s2 * 24} -40`;
     tlBack?.setAttribute('d', `${tlBackCurve} L -40 -40 Z`);
+    glowTlBack?.setAttribute('d', tlBackCurve);
     rimTlBack?.setAttribute('d', tlBackCurve);
 
-    // Bottom-Right Front Wave (sweeping luminous fold from bottom edge to right edge)
     const brFrontCurve = `M ${490 + c1 * 26} 940 C ${760 + s1 * 34} ${680 + c2 * 30}, ${1120 + c2 * 30} ${740 + s2 * 26}, 1480 ${470 + s1 * 24}`;
     brFront?.setAttribute('d', `${brFrontCurve} L 1480 940 Z`);
+    bloomBrFront?.setAttribute('d', brFrontCurve);
     glowBrFront?.setAttribute('d', brFrontCurve);
     rimBrFront?.setAttribute('d', brFrontCurve);
 
-    // Bottom-Right Back Wave (intersecting secondary silk curve)
     const brBackCurve = `M ${660 + s2 * 24} 940 C ${930 + c2 * 32} ${860 + s1 * 24}, ${1180 + s1 * 28} ${620 + c1 * 28}, 1480 ${690 + c2 * 22}`;
     brBack?.setAttribute('d', `${brBackCurve} L 1480 940 Z`);
+    glowBrBack?.setAttribute('d', brBackCurve);
     rimBrBack?.setAttribute('d', brBackCurve);
   }
 
