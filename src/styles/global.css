@@ -519,7 +519,7 @@ button {
   }
 
   .profile-banner-wrap {
-    height: clamp(170px, 22vw, 240px);
+    height: clamp(260px, 36vw, 400px);
   }
 
   .profile-card:not(.specs-hero) .profile-banner-wrap {
@@ -775,7 +775,7 @@ button {
 
 @media (min-width: 720px), (min-width: 600px) and (orientation: landscape) {
   .specs-hero .profile-banner-wrap {
-    height: clamp(210px, 28vw, 300px);
+    height: clamp(240px, 32vw, 360px);
   }
 
   .back-pill {
