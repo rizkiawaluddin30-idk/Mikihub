@@ -505,7 +505,7 @@ button {
   .page-shell {
     max-width: min(940px, 92vw);
     margin: 0 auto;
-    padding: clamp(24px, 4vw, 48px) 0 calc(48px + env(safe-area-inset-bottom));
+    padding: clamp(20px, 2.8vw, 34px) 0 calc(32px + env(safe-area-inset-bottom));
   }
 
   .profile-card {
@@ -519,7 +519,7 @@ button {
   }
 
   .profile-banner-wrap {
-    height: clamp(260px, 36vw, 400px);
+    height: clamp(220px, 26vw, 310px);
   }
 
   .profile-card:not(.specs-hero) .profile-banner-wrap {
