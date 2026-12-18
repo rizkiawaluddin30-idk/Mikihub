@@ -53,38 +53,54 @@ button {
 .ambient-ribbon {
   position: absolute;
   border-radius: 50%;
-  filter: blur(64px);
+  filter: blur(72px);
   will-change: transform, opacity;
 }
 
 .ambient-ribbon--tl {
-  width: clamp(320px, 62vw, 680px);
-  height: clamp(260px, 48vw, 520px);
-  top: -14%;
-  left: -16%;
+  width: clamp(340px, 64vw, 720px);
+  height: clamp(280px, 50vw, 560px);
+  top: -12%;
+  left: -14%;
   background: radial-gradient(
     ellipse at 60% 60%,
-    rgba(185, 216, 255, 0.34) 0%,
-    rgba(92, 133, 214, 0.28) 32%,
-    rgba(21, 43, 99, 0.22) 60%,
-    transparent 76%
+    rgba(234, 244, 255, 0.36) 0%,
+    rgba(185, 216, 255, 0.3) 26%,
+    rgba(92, 133, 214, 0.28) 50%,
+    rgba(21, 43, 99, 0.24) 68%,
+    transparent 80%
   );
-  animation: ribbonDriftA 20s ease-in-out infinite;
+  animation: ribbonDriftA 16s ease-in-out infinite;
+}
+
+.ambient-ribbon--mid {
+  width: clamp(300px, 54vw, 620px);
+  height: clamp(260px, 44vw, 480px);
+  top: 32%;
+  left: 24%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(185, 216, 255, 0.22) 0%,
+    rgba(92, 133, 214, 0.2) 38%,
+    rgba(21, 43, 99, 0.16) 62%,
+    transparent 78%
+  );
+  animation: ribbonDriftMid 14s ease-in-out infinite;
 }
 
 .ambient-ribbon--br {
-  width: clamp(340px, 65vw, 720px);
-  height: clamp(280px, 50vw, 540px);
-  bottom: -16%;
-  right: -18%;
+  width: clamp(360px, 66vw, 760px);
+  height: clamp(300px, 52vw, 580px);
+  bottom: -14%;
+  right: -16%;
   background: radial-gradient(
     ellipse at 40% 40%,
-    rgba(234, 244, 255, 0.28) 0%,
-    rgba(92, 133, 214, 0.3) 34%,
-    rgba(10, 18, 40, 0.35) 64%,
-    transparent 78%
+    rgba(234, 244, 255, 0.32) 0%,
+    rgba(92, 133, 214, 0.32) 34%,
+    rgba(21, 43, 99, 0.34) 64%,
+    transparent 80%
   );
-  animation: ribbonDriftB 24s ease-in-out infinite;
+  animation: ribbonDriftB 20s ease-in-out infinite;
 }
 
 .ambient-vignette {
@@ -739,20 +755,22 @@ button {
 }
 
 .specs-list {
-  list-style-position: outside;
-  padding-left: 18px;
+  list-style: none;
+  padding-left: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-variant-numeric: tabular-nums;
+  gap: 10px;
 }
 
 .specs-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 12px;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--text-secondary);
-  padding-bottom: 8px;
+  padding-bottom: 10px;
   border-bottom: 1px solid rgba(185, 216, 255, 0.08);
 }
 
@@ -761,9 +779,21 @@ button {
   border-bottom: none;
 }
 
-.specs-item::marker {
-  color: var(--accent-steel);
-  font-weight: 600;
+.specs-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(92, 133, 214, 0.14);
+  border: 1px solid rgba(185, 216, 255, 0.22);
+  color: var(--accent-ice);
+}
+
+.specs-text {
+  flex: 1;
+  min-width: 0;
 }
 
 @media (min-width: 720px), (min-width: 600px) and (orientation: landscape) {

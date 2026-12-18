@@ -52,7 +52,7 @@ export interface SiteData {
 
 export const siteData: SiteData = {
   domain: 'mikihub.my.id',
-  title: 'Miki — mikihub',
+  title: 'Mikihub',
   description:
     'Hi, I do daily gaming live on TikTok (hopefully). All links, PC specs, FAQ, and socials for Miki.',
   footerText:

@@ -2,13 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AmbientBackground from '../components/AmbientBackground.astro';
 import Icon from '../components/Icon.astro';
+import SpecIcon from '../components/SpecIcon.astro';
 import { siteData } from '../data/site';
 import { specsData } from '../data/specs';
 ---
 
 <BaseLayout
-  title={`${specsData.title} — mikihub`}
-  description="Daftar spesifikasi PC dan setup gaming milik @rzki9820."
+  title="Mikihub"
+  description="Daftar spesifikasi PC dan setup gaming milik Miki."
   domain={siteData.domain}
 >
   <AmbientBackground />
@@ -44,19 +45,20 @@ import { specsData } from '../data/specs';
             style={`--stagger: ${sectionIdx + 1};`}
           >
             <h2 class="specs-heading">{section.heading}</h2>
-            <ol class="specs-list">
+            <ul class="specs-list">
               {section.items.map((item) => (
-                <li class="specs-item">{item}</li>
+                <li class="specs-item">
+                  <span class="specs-icon" aria-hidden="true">
+                    <SpecIcon name={item.icon} size={15} />
+                  </span>
+                  <span class="specs-text">{item.label}</span>
+                </li>
               ))}
-            </ol>
+            </ul>
           </article>
         ))}
       </div>
     </section>
-
-    <footer class="site-footer">
-      <p>{siteData.footerText}</p>
-    </footer>
   </main>
 
   <script>
