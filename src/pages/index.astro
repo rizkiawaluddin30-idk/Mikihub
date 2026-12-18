@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AmbientBackground from '../components/AmbientBackground.astro';
+import ProfileHeader from '../components/ProfileHeader.astro';
+import LinkCard from '../components/LinkCard.astro';
+import Toast from '../components/Toast.astro';
+import { siteData } from '../data/site';
+---
+
+<BaseLayout
+  title={siteData.title}
+  description={siteData.description}
+  domain={siteData.domain}
+>
+  <AmbientBackground />
+
+  <main class="page-shell">
+    <ProfileHeader profile={siteData.profile} socials={siteData.socials} />
+
+    <section class="links-section" aria-label="Links">
+      <div class="links-grid">
+        {siteData.links.map((link, index) => (
+          <LinkCard link={link} index={index} />
+        ))}
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>{siteData.footerText}</p>
+    </footer>
+  </main>
+
+  <Toast />
+
+  <script>
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    let toastTimer: number | undefined;
+
+    function showToast(message: string) {
+      if (!toast || !toastMessage) return;
+      toastMessage.textContent = message;
+      toast.classList.add('is-visible');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toast.classList.remove('is-visible');
+      }, 2200);
+    }
+
+    document.querySelectorAll<HTMLAnchorElement>('[data-placeholder-link="true"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('Link belum diisi — siap dipasang!');
+      });
+    });
+
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll<HTMLElement>('.glass-interactive').forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+          const rect = el.getBoundingClientRect();
+          el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+  </script>
+</BaseLayout>

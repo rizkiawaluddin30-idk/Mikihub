@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AmbientBackground from '../components/AmbientBackground.astro';
+import Icon from '../components/Icon.astro';
+import { siteData } from '../data/site';
+import { specsData } from '../data/specs';
+---
+
+<BaseLayout
+  title={`${specsData.title} — mikihub`}
+  description="Daftar spesifikasi PC dan setup gaming milik @rzki9820."
+  domain={siteData.domain}
+>
+  <AmbientBackground />
+
+  <main class="page-shell">
+    <header class="profile-card specs-hero">
+      <a href="/" class="back-pill glass-interactive" aria-label="Kembali ke beranda">
+        <Icon name="arrow-left" size={16} />
+        <span>Back</span>
+      </a>
+
+      <div class="profile-banner-wrap">
+        <img
+          src={specsData.banner}
+          alt={specsData.title}
+          class="profile-banner"
+          loading="eager"
+          decoding="async"
+        />
+        <div class="profile-banner-fade" aria-hidden="true"></div>
+      </div>
+
+      <div class="specs-hero-body">
+        <h1 class="specs-title">{specsData.title}</h1>
+      </div>
+    </header>
+
+    <section class="specs-section" aria-label={specsData.title}>
+      <div class="specs-grid">
+        {specsData.sections.map((section, sectionIdx) => (
+          <article
+            class="specs-card glass-interactive"
+            style={`--stagger: ${sectionIdx + 1};`}
+          >
+            <h2 class="specs-heading">{section.heading}</h2>
+            <ol class="specs-list">
+              {section.items.map((item) => (
+                <li class="specs-item">{item}</li>
+              ))}
+            </ol>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>{siteData.footerText}</p>
+    </footer>
+  </main>
+
+  <script>
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll<HTMLElement>('.glass-interactive').forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+          const rect = el.getBoundingClientRect();
+          el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+  </script>
+</BaseLayout>

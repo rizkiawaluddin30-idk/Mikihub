@@ -1,0 +1,42 @@
+---
+import type { LinkItem } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  link: LinkItem;
+  index: number;
+}
+
+const { link, index } = Astro.props;
+const isPlaceholder = link.url === '#';
+const isExternal = link.url.startsWith('http');
+---
+
+<a
+  href={link.url}
+  class="link-card glass-interactive"
+  data-featured={link.featured ? 'true' : undefined}
+  data-placeholder-link={isPlaceholder ? 'true' : undefined}
+  style={`--stagger: ${index + 1};`}
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
+>
+  <span class="link-thumb">
+    {link.thumbnail ? (
+      <img src={link.thumbnail} alt="" loading="lazy" decoding="async" />
+    ) : (
+      <Icon name={link.icon} size={20} />
+    )}
+  </span>
+
+  <span class="link-content">
+    <span class="link-title-row">
+      <span class="link-title">{link.title}</span>
+      {link.badge && <span class="link-badge">{link.badge}</span>}
+    </span>
+  </span>
+
+  <span class="link-arrow" aria-hidden="true">
+    <Icon name="arrow-up-right" size={18} />
+  </span>
+</a>

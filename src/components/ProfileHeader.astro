@@ -1,0 +1,71 @@
+---
+import type { ProfileConfig, SocialItem } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  profile: ProfileConfig;
+  socials: SocialItem[];
+}
+
+const { profile, socials } = Astro.props;
+const initials = profile.name
+  .split(' ')
+  .map((part) => part[0])
+  .join('')
+  .slice(0, 2)
+  .toUpperCase();
+---
+
+<header class="profile-card">
+  <div class="profile-banner-wrap">
+    <img
+      src={profile.banner}
+      alt={`${profile.name} banner`}
+      class="profile-banner"
+      loading="eager"
+      decoding="async"
+    />
+    <div class="profile-banner-fade" aria-hidden="true"></div>
+  </div>
+
+  <div class="profile-body">
+    <div class="avatar-ring">
+      {profile.avatar ? (
+        <img
+          src={profile.avatar}
+          alt={profile.name}
+          class="avatar-img"
+          loading="eager"
+          decoding="async"
+        />
+      ) : (
+        <div class="avatar-placeholder" aria-label={profile.name}>
+          {initials}
+        </div>
+      )}
+    </div>
+
+    <div class="profile-identity">
+      <div class="profile-name-row">
+        <h1 class="profile-name">{profile.name}</h1>
+        {profile.handle && <span class="profile-handle">{profile.handle}</span>}
+      </div>
+      <p class="profile-bio">{profile.bio}</p>
+    </div>
+
+    <nav class="social-row" aria-label="Social media">
+      {socials.map((social) => (
+        <a
+          href={social.url}
+          class="social-pill glass-interactive"
+          aria-label={`${social.label} (${social.handle})`}
+          data-placeholder-link={social.url === '#' ? 'true' : undefined}
+          target={social.url === '#' ? undefined : '_blank'}
+          rel={social.url === '#' ? undefined : 'noopener noreferrer'}
+        >
+          <Icon name={social.icon} size={18} />
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
