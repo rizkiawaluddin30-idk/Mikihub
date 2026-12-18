@@ -50,57 +50,61 @@ button {
   background: var(--bg-amoled);
 }
 
-.ambient-ribbon {
+.ambient-orb {
   position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(240px, 38vw, 560px);
+  height: clamp(240px, 38vw, 560px);
   border-radius: 50%;
-  filter: blur(72px);
+  filter: blur(76px);
   will-change: transform, opacity;
+  pointer-events: none;
 }
 
-.ambient-ribbon--tl {
-  width: clamp(340px, 64vw, 720px);
-  height: clamp(280px, 50vw, 560px);
-  top: -12%;
-  left: -14%;
+.ambient-orb--1 {
   background: radial-gradient(
-    ellipse at 60% 60%,
+    circle at 45% 45%,
     rgba(234, 244, 255, 0.36) 0%,
-    rgba(185, 216, 255, 0.3) 26%,
-    rgba(92, 133, 214, 0.28) 50%,
-    rgba(21, 43, 99, 0.24) 68%,
-    transparent 80%
+    rgba(185, 216, 255, 0.28) 32%,
+    rgba(92, 133, 214, 0.2) 58%,
+    transparent 76%
   );
-  animation: ribbonDriftA 16s ease-in-out infinite;
 }
 
-.ambient-ribbon--mid {
-  width: clamp(300px, 54vw, 620px);
-  height: clamp(260px, 44vw, 480px);
-  top: 32%;
-  left: 24%;
+.ambient-orb--2 {
+  width: clamp(260px, 42vw, 600px);
+  height: clamp(260px, 42vw, 600px);
   background: radial-gradient(
-    ellipse at 50% 50%,
-    rgba(185, 216, 255, 0.22) 0%,
-    rgba(92, 133, 214, 0.2) 38%,
-    rgba(21, 43, 99, 0.16) 62%,
+    circle at 50% 50%,
+    rgba(185, 216, 255, 0.32) 0%,
+    rgba(92, 133, 214, 0.28) 38%,
+    rgba(21, 43, 99, 0.22) 64%,
     transparent 78%
   );
-  animation: ribbonDriftMid 14s ease-in-out infinite;
 }
 
-.ambient-ribbon--br {
-  width: clamp(360px, 66vw, 760px);
-  height: clamp(300px, 52vw, 580px);
-  bottom: -14%;
-  right: -16%;
+.ambient-orb--3 {
+  width: clamp(220px, 36vw, 520px);
+  height: clamp(220px, 36vw, 520px);
   background: radial-gradient(
-    ellipse at 40% 40%,
-    rgba(234, 244, 255, 0.32) 0%,
-    rgba(92, 133, 214, 0.32) 34%,
-    rgba(21, 43, 99, 0.34) 64%,
-    transparent 80%
+    circle at 50% 50%,
+    rgba(92, 133, 214, 0.34) 0%,
+    rgba(21, 43, 99, 0.3) 44%,
+    transparent 76%
   );
-  animation: ribbonDriftB 20s ease-in-out infinite;
+}
+
+.ambient-orb--4 {
+  width: clamp(250px, 40vw, 580px);
+  height: clamp(250px, 40vw, 580px);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(234, 244, 255, 0.28) 0%,
+    rgba(92, 133, 214, 0.26) 36%,
+    rgba(21, 43, 99, 0.24) 62%,
+    transparent 78%
+  );
 }
 
 .ambient-vignette {

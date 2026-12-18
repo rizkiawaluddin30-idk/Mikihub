@@ -1,6 +1,49 @@
 <div class="ambient-canvas" aria-hidden="true">
-  <div class="ambient-ribbon ambient-ribbon--tl"></div>
-  <div class="ambient-ribbon ambient-ribbon--mid"></div>
-  <div class="ambient-ribbon ambient-ribbon--br"></div>
+  <div class="ambient-orb ambient-orb--1"></div>
+  <div class="ambient-orb ambient-orb--2"></div>
+  <div class="ambient-orb ambient-orb--3"></div>
+  <div class="ambient-orb ambient-orb--4"></div>
   <div class="ambient-vignette"></div>
 </div>
+
+<script>
+  const orbs = Array.from(document.querySelectorAll<HTMLElement>('.ambient-orb'));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const initialPositions = [
+    { x: -10, y: -8, scale: 1.05, opacity: 0.72 },
+    { x: 68, y: 12, scale: 0.95, opacity: 0.65 },
+    { x: 18, y: 58, scale: 1.1, opacity: 0.68 },
+    { x: 72, y: 74, scale: 1.0, opacity: 0.74 },
+  ];
+
+  const rand = (min: number, max: number) => Math.random() * (max - min) + min;
+
+  orbs.forEach((orb, idx) => {
+    const start = initialPositions[idx % initialPositions.length];
+    orb.style.transform = `translate3d(${start.x}vw, ${start.y}vh, 0) scale(${start.scale})`;
+    orb.style.opacity = String(start.opacity);
+
+    if (reducedMotion) return;
+
+    const roam = () => {
+      const x = rand(-15, 85);
+      const y = rand(-15, 85);
+      const scale = rand(0.85, 1.25);
+      const opacity = rand(0.55, 0.92);
+      const duration = Math.round(rand(5500, 10500));
+
+      orb.style.transition = `transform ${duration}ms cubic-bezier(0.37, 0, 0.63, 1), opacity ${duration}ms ease-in-out`;
+      orb.style.transform = `translate3d(${x.toFixed(2)}vw, ${y.toFixed(2)}vh, 0) scale(${scale.toFixed(3)})`;
+      orb.style.opacity = opacity.toFixed(2);
+
+      window.setTimeout(roam, duration);
+    };
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        window.setTimeout(roam, idx * 350);
+      });
+    });
+  });
+</script>
